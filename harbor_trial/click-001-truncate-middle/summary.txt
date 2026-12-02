@@ -1,0 +1,7 @@
+task:            click-001-truncate-middle
+harbor:          0.25.0
+base_repo:       https://github.com/pallets/click
+base_commit:     08b803cf32ceb2ae6a772c62d5da42757a897d44
+harbor_exit:     0
+reward:          1
+run_utc:         2026-12-02T09:18:41Z
