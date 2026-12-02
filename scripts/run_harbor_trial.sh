@@ -127,6 +127,20 @@ log "harbor exit code: $HARBOR_RC"
 # ------------------------------------------------------------ collect ----
 # Harbor writes job/trial outputs under the working directory (jobs/ by
 # default). Collect the verifier reward and any result files as evidence.
+# ALSO collect the full per-trial log tree (agent + verifier logs, test
+# output) — run #1 scored reward 0 with no per-test detail in the summary
+# outputs, so the trial directory itself is the diagnostic evidence.
+if [ -d "$RUN_WORKDIR/jobs" ]; then
+  mkdir -p "$OUT_DIR/job_logs"
+  ( cd "$RUN_WORKDIR/jobs" && find . -type f \( -name '*.log' -o -name '*.txt' -o -name '*.json' -o -name '*.out' \) -size -2M -print0 \
+    | tar --null -T - -cf - ) | ( cd "$OUT_DIR/job_logs" && tar -xf - ) 2>/dev/null || true
+  log "collected per-trial logs under $OUT_DIR/job_logs"
+  # Surface the most useful diagnostics directly in the step log.
+  for f in $(find "$OUT_DIR/job_logs" -type f \( -iname '*verifier*' -o -iname '*test*' -o -iname '*agent*' -o -iname '*oracle*' \) 2>/dev/null | head -8); do
+    echo "----- $f (tail) -----"
+    tail -n 40 "$f" || true
+  done
+fi
 find "$RUN_WORKDIR" -name 'reward.txt' -exec cp -v {} "$OUT_DIR/" \; 2>/dev/null || true
 find "$RUN_WORKDIR" -name 'reward.txt' -path '*verifier*' -exec cat {} \; > "$OUT_DIR/reward_values.txt" 2>/dev/null || true
 for extra in result.json results.json config.json; do
