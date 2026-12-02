@@ -1,7 +1,11 @@
 # Harbor Trial — Real Container Verification
 
-**Status: PENDING CI RUN — do not quote any result from this file until
-the logs exist under `harbor_trial/`.**
+**Status: COMPLETE — both trialled packages passed with verifier
+reward = 1** (GitHub Actions run #3, 2 Dec 2026; full logs under
+`harbor_trial/`). The road there was not straight — runs #1–#2 scored
+reward 0, and the root cause they exposed was fixed in the packages
+themselves. The full history is in the Results section; nothing has
+been edited out.
 
 ## Why this exists
 
@@ -62,16 +66,38 @@ matches the pinned commit before running.
 
 ## Results
 
-> **PENDING CI RUN — do not quote until logs exist.**
-> No Harbor trial has completed yet. There are no results to report.
-> When the CI run finishes, this section will be filled in from the
-> actual logs under `harbor_trial/` (harbor_run.log, summary.txt,
-> reward.txt) — and only from those logs.
+Final state — [GitHub Actions run #3](https://github.com/Karanchhunchha/coding-task-factory/actions/runs/46849511491)
+(2 Dec 2026, commit `a39423c`), Harbor 0.25.0, oracle agent, Docker
+environment. Evidence below is copied from the run's own collected
+logs under `harbor_trial/<task-id>/` (`summary.txt`, `reward.txt`,
+`job_logs/…/verifier/test-stdout.txt`, `job_logs/…/agent/oracle.txt`).
 
-| Task | Harbor version | Image build | Oracle run | Verifier reward | Log |
+| Task | Harbor version | Image build | Oracle run | Verifier reward | Feature tests in container |
 |---|---|---|---|---|---|
-| click-001-truncate-middle | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ |
-| click-008-group-default-command | _pending_ | _pending_ | _pending_ | _pending_ | _pending_ |
+| click-001-truncate-middle | 0.25.0 | ✅ built | ✅ patch applied (`src/click/__init__.py`, `src/click/utils.py`) | **1** | 6 passed |
+| click-008-group-default-command | 0.25.0 | ✅ built | ✅ patch applied (`src/click/core.py`) | **1** | 6 passed |
+
+### Run history — including the failures
+
+- **Run #1** (commit `85cce5b`): click-001 reward **0**. Harbor itself
+  ran cleanly (exit 0, no exceptions), but the artifact held no
+  per-test detail, so the failure could not yet be diagnosed.
+- **Run #2** (commit `8a4c9fc`, script extended to capture the full
+  per-trial logs): click-001 reward **0**, now with the exact cause in
+  the trial's own logs — agent log: `solve.sh: line 5: git: command
+  not found`. The task image (`python:3.12-slim`) contained neither
+  `git` nor `patch`, so the oracle could not apply the reference
+  patch; the verifier then failed at import (the feature it tests did
+  not exist yet). A real defect in every shipped package, invisible to
+  the local gates because they never build the Docker image.
+- **Fix** (commit `7f71193` locally, pushed file-by-file): the factory
+  template and all 10 packages' `environment/Dockerfile` gained an
+  `apt-get install -y git patch` layer, and `solution/solve.sh` no
+  longer suppresses patch errors. Local gates re-validated unchanged
+  (10/10 packages VALID, factory suite 32/32) and an independent
+  re-test byte-compared all 21 changed files against this repo.
+- **Run #3** (above): both tasks reward **1**. click-008 ran for the
+  first time and passed on its first attempt with the fixed image.
 
 ## Known layout note
 
