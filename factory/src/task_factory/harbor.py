@@ -20,6 +20,7 @@ WORKDIR /app
 # Base repository (pallets/click) is mounted/copied at build time by the
 # task consumer; install it plus the test runner.
 COPY click-src/ /app/click-src/
+RUN apt-get update && apt-get install -y --no-install-recommends git patch && rm -rf /var/lib/apt/lists/*
 RUN pip install --no-cache-dir pytest && pip install --no-cache-dir -e /app/click-src
 """
 
@@ -37,7 +38,7 @@ SOLVE_SH = """#!/bin/bash
 # Oracle solution: apply the reference patch to the click checkout.
 set -e
 cd /app/click-src 2>/dev/null || cd click-src 2>/dev/null || { echo "click checkout not found"; exit 1; }
-patch -p1 < "$(dirname "$0")/reference.patch" 2>/dev/null || git apply "$(dirname "$0")/reference.patch"
+patch -p1 < "$(dirname "$0")/reference.patch" || git apply "$(dirname "$0")/reference.patch"
 """
 
 def emit(task: TaskDef, out_dir: Path, baseline: str, patch: str,
