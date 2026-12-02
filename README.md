@@ -167,20 +167,18 @@ No claim in this repository stands on its own word. Each row below links to the 
 | ✅ | **Judge-simulation rank test** — scored 36/60, improved in response, re-scored 43/60 | [RANK_TEST_REPORT.md](RANK_TEST_REPORT.md) |
 | ✅ | **Full methodology & results write-up** | [REPORT.md](REPORT.md) · [DECK.md](DECK.md) |
 | ✅ | **Demo video** — real CLI runs, no mock-ups (2 min 38 s) | [Watch on Google Drive](https://drive.google.com/file/d/1KGufih5qbBMqj-k50n33LCZUrRt1oan1/view?usp=drivesdk) |
-| ⏳ | **Harbor container trial** (Harbor v0.25.x, oracle agent, Docker) — the one check the build VM could not run locally | [Method: HARBOR_TRIAL.md](HARBOR_TRIAL.md) · [CI run #1](https://github.com/Karanchhunchha/coding-task-factory/actions/runs/46838766157) — **run in progress at time of writing; no result claimed until its logs are in** · [All Harbor Trial runs](https://github.com/Karanchhunchha/coding-task-factory/actions/workflows/harbor-trial.yml) |
+| ✅ | **Harbor container trial** (Harbor v0.25.x, oracle agent, Docker) — the one check the build VM could not run locally | [Method + full run history: HARBOR_TRIAL.md](HARBOR_TRIAL.md) · [CI run #3 — both tasks reward 1](https://github.com/Karanchhunchha/coding-task-factory/actions/runs/46849511491) · [Evidence logs](harbor_trial/) · [All Harbor Trial runs](https://github.com/Karanchhunchha/coding-task-factory/actions/workflows/harbor-trial.yml) |
 
 ## Harbor container trial (CI)
 
 Local validation stops at the container boundary (see *Honest boundaries*). A real Harbor trial therefore runs in CI, where Docker exists: the **Harbor Trial** workflow ([`.github/workflows/harbor-trial.yml`](.github/workflows/harbor-trial.yml)) builds each package's own `environment/Dockerfile`, runs Harbor v0.25.x's **oracle agent** (the package's reference solution) via [`scripts/run_harbor_trial.sh`](scripts/run_harbor_trial.sh), and checks the verifier's reward. Full method: [HARBOR_TRIAL.md](HARBOR_TRIAL.md).
 
-**Status: trial running in CI — results pending.** No Harbor result is claimed anywhere in this repository yet; when the run finishes, the table below is filled in from the actual CI logs (`harbor_trial/*/summary.txt`, `reward.txt`) and only from those logs.
-
-<!-- HARBOR RESULTS: main agent — replace the pending row values below with the CI results from harbor_trial/*/summary.txt + reward.txt, and update the Status line above. Do not remove this comment until results are in. -->
+**Status: PASSED — both tasks reward 1** ([CI run #3](https://github.com/Karanchhunchha/coding-task-factory/actions/runs/46849511491), 2 Dec 2026). The table below is filled in from the actual CI logs under [`harbor_trial/`](harbor_trial/) (`summary.txt`, `reward.txt`, per-trial verifier/agent logs). Runs #1–#2 scored reward 0 and exposed a real defect — the slim task image lacked `git`/`patch`, so the oracle could not apply the reference patch; the fix (template + all 10 packages) and the full history are documented in [HARBOR_TRIAL.md](HARBOR_TRIAL.md).
 
 | Task | Image build | Oracle run | Verifier reward |
 |---|---|---|---|
-| click-001-truncate-middle | _pending_ | _pending_ | _pending_ |
-| click-008-group-default-command | _pending_ | _pending_ | _pending_ |
+| click-001-truncate-middle | ✅ | ✅ patch applied | **1** (6 feature tests passed in container) |
+| click-008-group-default-command | ✅ | ✅ patch applied | **1** (6 feature tests passed in container) |
 
 One layout note: Harbor builds the image with the task's `environment/` directory as the Docker build context, and the shipped Dockerfile expects the base-repository checkout supplied inside that context as `click-src/` (the baseline differs per repo and is recorded in `task.toml`). The trial script assembles it automatically in a staged copy — shipped packages are never modified.
 
@@ -220,7 +218,7 @@ BASELINE.txt        the pinned click baseline commit
 
 ## Honest boundaries
 
-- **No Docker on the build VM** (`docker: command not found`), so no Harbor container trial was executed locally and none is claimed from local runs. Packages follow Harbor v0.25.x's documented layout and verifier contract exactly, and everything up to the container boundary — generation, patch application, fail-before/pass-after, regressions — is executed and logged locally with pytest. The container trial itself runs in CI (see above); its results will be reported from its logs, whatever they show.
+- **No Docker on the build VM** (`docker: command not found`), so no Harbor container trial was executed locally and none is claimed from local runs. Packages follow Harbor v0.25.x's documented layout and verifier contract exactly, and everything up to the container boundary — generation, patch application, fail-before/pass-after, regressions — is executed and logged locally with pytest. The container trial itself runs in CI (see above); its results are reported from its logs, whatever they showed — including the reward-0 runs that exposed the missing `git`/`patch` defect before the fix.
 - **The consumer supplies `click-src/`.** Each package's Dockerfile expects the pinned base-repo checkout inside its build context; the trial script assembles it automatically. This is deliberate: the baseline commit is per-repo data, recorded in `task.toml`, not something a package should vendor.
 - **Nothing in the results sections is asserted without a run log behind it.** Where a number came from a re-run rather than the original run, the docs say so.
 
