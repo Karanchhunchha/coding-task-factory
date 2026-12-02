@@ -1,0 +1,6 @@
+base_repo=https://github.com/pallets/click
+baseline_commit=08b803cf32ceb2ae6a772c62d5da42757a897d44
+baseline_subject=Python 3.11 cleanups (#3921)
+harbor_target=0.25.x (documented layout, docs.harborframework.com/tasks/overview, crawled 2026-12-02)
+docker_available=false (docker: command not found in this VM)
+harbor_cli_run=false (Harbor trials require Docker; not run — see REPORT.md limitations)

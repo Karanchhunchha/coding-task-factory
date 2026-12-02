@@ -1,0 +1,21 @@
+version = "1.0"
+
+[metadata]
+author_name = "Coding Task Factory (Karan Chhunchha)"
+author_email = "karanchhunchha@gmail.com"
+difficulty = "easy"
+category = "feature"
+tags = ["click", "python", "feature-development", "generated-task"]
+base_repo = "https://github.com/pallets/click"
+base_commit = "08b803cf32ceb2ae6a772c62d5da42757a897d44"
+
+[agent]
+timeout_sec = 1800
+
+[verifier]
+timeout_sec = 600
+
+[environment]
+cpus = 1
+memory_mb = 2048
+storage_mb = 10240

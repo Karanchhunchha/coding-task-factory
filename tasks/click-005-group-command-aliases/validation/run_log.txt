@@ -1,0 +1,42 @@
+FAIL-BEFORE
+buteError("'Group' object has no attribute 'name'") raised in repr()] Group object at 0x73ba49d8b350>
+name = 'cli', commands = None, invoke_without_command = False
+no_args_is_help = None, subcommand_metavar = None, chain = False
+result_callback = None
+kwargs = {'callback': <function _make.<locals>.cli at 0x73ba4969c540>, 'params': [], 'aliases': {'ls': 'list', 'rm': 'remove'}, 'help': None}
+
+    def __init__(
+        self,
+        name: str | None = None,
+        commands: cabc.MutableMapping[str, Command]
+        | cabc.Sequence[Command]
+        | None = None,
+        invoke_without_command: bool = False,
+        no_args_is_help: bool | None = None,
+        subcommand_metavar: str | None = None,
+        chain: bool = False,
+        result_callback: t.Callable[..., t.Any] | None = None,
+        **kwargs: t.Any,
+    ) -> None:
+>       super().__init__(name, **kwargs)
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/core.py:1766: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_factory.py::test_alias_invokes_canonical - TypeErro...
+FAILED tests/test_feature_factory.py::test_canonical_still_works - TypeError:...
+FAILED tests/test_feature_factory.py::test_get_command_and_resolve_alias - Ty...
+FAILED tests/test_feature_factory.py::test_aliases_not_in_list_commands - Typ...
+FAILED tests/test_feature_factory.py::test_unknown_still_fails - TypeError: C...
+5 failed in 0.32s
+
+PASS-AFTER
+.....                                                                    [100%]
+5 passed in 0.03s
+
+REGRESSION
+........................................................................ [ 31%]
+...............................................x........................ [ 62%]
+........................................................................ [ 94%]
+.............                                                            [100%]
+228 passed, 1 xfailed in 0.54s

@@ -1,0 +1,24 @@
+FAIL-BEFORE
+==================================== ERRORS ====================================
+________________ ERROR collecting tests/test_feature_factory.py ________________
+ImportError while importing test module '/tmp/task-factory-_uc9kfji/validate/click-001-truncate-middle/tests/test_feature_factory.py'.
+Hint: make sure your test modules/packages have valid Python names.
+Traceback:
+/usr/lib/python3.12/importlib/__init__.py:90: in import_module
+    return _bootstrap._gcd_import(name[level:], package, level)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+tests/test_feature_factory.py:3: in <module>
+    from click.utils import truncate_middle
+E   ImportError: cannot import name 'truncate_middle' from 'click.utils' (/tmp/task-factory-_uc9kfji/validate/click-001-truncate-middle/src/click/utils.py)
+=========================== short test summary info ============================
+ERROR tests/test_feature_factory.py
+!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
+1 error in 0.11s
+
+PASS-AFTER
+......                                                                   [100%]
+6 passed in 0.02s
+
+REGRESSION
+.......                                                                  [100%]
+7 passed in 0.06s

@@ -1,0 +1,11 @@
+TASK                                   FAIL-BEFORE PATCH PASS-AFTER REGRESSION  VERDICT
+click-001-truncate-middle                        2     0          0          0  VALID
+click-002-separated-list-type                    2     0          0          0  VALID
+click-003-result-lines                           1     0          0          0  VALID
+click-004-formatter-write-table                  1     0          0          0  VALID
+click-005-group-command-aliases                  1     0          0          0  VALID
+click-006-enum-type                              1     0          0          0  VALID
+click-007-termui-spinner                         1     0          0          0  VALID
+click-008-group-default-command                  1     0          0          0  VALID
+
+8/8 packages VALID (independent harness)

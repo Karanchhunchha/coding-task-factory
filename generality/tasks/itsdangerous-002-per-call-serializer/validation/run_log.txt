@@ -1,0 +1,40 @@
+FAIL-BEFORE
+expected keyword argument 'serializer'
+
+tests/test_feature_factory.py:54: TypeError
+___________________ test_urlsafe_serializer_honours_override ___________________
+
+    def test_urlsafe_serializer_honours_override():
+        s = URLSafeSerializer("secret")
+>       token = s.dumps({"k": "v"}, serializer=ReverseCodec())
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Serializer.dumps() got an unexpected keyword argument 'serializer'
+
+tests/test_feature_factory.py:61: TypeError
+________________ test_dump_load_file_variants_forward_override _________________
+
+    def test_dump_load_file_variants_forward_override():
+        s = Serializer("secret")
+        buf = io.BytesIO()
+>       s.dump({"x": 9}, buf, serializer=ReverseCodec())
+E       TypeError: Serializer.dump() got an unexpected keyword argument 'serializer'
+
+tests/test_feature_factory.py:72: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_factory.py::test_dumps_loads_with_override_codec - ...
+FAILED tests/test_feature_factory.py::test_override_token_not_readable_by_default_codec
+FAILED tests/test_feature_factory.py::test_instance_serializer_unchanged_after_override
+FAILED tests/test_feature_factory.py::test_text_override_codec_returns_str_token
+FAILED tests/test_feature_factory.py::test_urlsafe_serializer_honours_override
+FAILED tests/test_feature_factory.py::test_dump_load_file_variants_forward_override
+6 failed in 0.06s
+
+PASS-AFTER
+......                                                                   [100%]
+6 passed in 0.02s
+
+REGRESSION
+........................................................................ [ 42%]
+........................................................................ [ 84%]
+...........................                                              [100%]
+171 passed in 0.61s

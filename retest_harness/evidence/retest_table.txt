@@ -1,0 +1,8 @@
+TASK                                    FB PATCH  PA FEAT   REG MISMATCH  VERDICT
+click-001-truncate-middle                2     0   0    6     7        0  VALID
+click-002-separated-list-type            2     0   0    5   743        0  VALID
+click-003-result-lines                   1     0   0    4    65        0  VALID
+click-004-formatter-write-table          1     0   0    4    47        0  VALID
+click-005-group-command-aliases          1     0   0    5   228        0  VALID
+
+TOTALS (fresh): feature passed=24  regression passed=1090  packages valid=5/5

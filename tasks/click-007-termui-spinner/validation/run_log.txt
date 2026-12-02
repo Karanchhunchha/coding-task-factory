@@ -1,0 +1,38 @@
+FAIL-BEFORE
+_feature_factory.py:54: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+kwargs = {'message': 'Job', 'file': <_io.StringIO object at 0x716aaf9f31c0>}
+
+    def _spinner(**kwargs):
+>       from click.termui import Spinner
+E       ImportError: cannot import name 'Spinner' from 'click.termui' (/tmp/task-factory-ae_0fc0d/validate/click-007-termui-spinner/src/click/termui.py)
+
+tests/test_feature_factory.py:7: ImportError
+____________________________ test_top_level_export _____________________________
+
+    def test_top_level_export():
+>       from click.termui import Spinner
+E       ImportError: cannot import name 'Spinner' from 'click.termui' (/tmp/task-factory-ae_0fc0d/validate/click-007-termui-spinner/src/click/termui.py)
+
+tests/test_feature_factory.py:61: ImportError
+=========================== short test summary info ============================
+FAILED tests/test_feature_factory.py::test_render_frame_cycles_and_includes_message
+FAILED tests/test_feature_factory.py::test_render_frame_without_message_is_frame_only
+FAILED tests/test_feature_factory.py::test_spin_once_writes_carriage_return_frame_and_advances
+FAILED tests/test_feature_factory.py::test_disable_suppresses_output_but_still_steps
+FAILED tests/test_feature_factory.py::test_update_changes_message - ImportErr...
+FAILED tests/test_feature_factory.py::test_exit_clears_the_line - ImportError...
+FAILED tests/test_feature_factory.py::test_top_level_export - ImportError: ca...
+7 failed in 0.09s
+
+PASS-AFTER
+.......                                                                  [100%]
+7 passed in 0.02s
+
+REGRESSION
+........................................................ssssssssssssssss [ 25%]
+sssss..................ss............................................... [ 50%]
+........................................................................ [ 75%]
+.......................................................................  [100%]
+264 passed, 23 skipped in 0.78s

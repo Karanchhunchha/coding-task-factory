@@ -1,0 +1,27 @@
+{
+  "task_id": "click-008-group-default-command",
+  "fail_before": {
+    "exit_code": 1,
+    "expected": "non-zero",
+    "ok": true,
+    "log_tail": "rror(\"'Group' object has no attribute 'name'\") raised in repr()] Group object at 0x7f5581ccbbf0>\nname = 'cli', commands = None, invoke_without_command = False\nno_args_is_help = None, subcommand_metavar = None, chain = False\nresult_callback = None\nkwargs = {'callback': <function _make.<locals>.cli at 0x7f5581524a40>, 'params': [], 'default_command': 'run', 'help': None}\n\n    def __init__(\n        self,\n        name: str | None = None,\n        commands: cabc.MutableMapping[str, Command]\n        | cabc.Sequence[Command]\n        | None = None,\n        invoke_without_command: bool = False,\n        no_args_is_help: bool | None = None,\n        subcommand_metavar: str | None = None,\n        chain: bool = False,\n        result_callback: t.Callable[..., t.Any] | None = None,\n        **kwargs: t.Any,\n    ) -> None:\n>       super().__init__(name, **kwargs)\nE       TypeError: Command.__init__() got an unexpected keyword argument 'default_command'\n\nsrc/click/core.py:1766: TypeError\n=========================== short test summary info ============================\nFAILED tests/test_feature_factory.py::test_no_args_runs_default - TypeError: ...\nFAILED tests/test_feature_factory.py::test_unknown_first_arg_goes_to_default_as_argument\nFAILED tests/test_feature_factory.py::test_known_command_still_wins - TypeErr...\nFAILED tests/test_feature_factory.py::test_help_and_unknown_option_unchanged\nFAILED tests/test_feature_factory.py::test_default_command_attribute - TypeEr...\n5 failed, 1 passed in 0.29s"
+  },
+  "pass_after": {
+    "exit_code": 0,
+    "expected": 0,
+    "ok": true,
+    "log_tail": "......                                                                   [100%]\n6 passed in 0.02s"
+  },
+  "regression": {
+    "files": [
+      "tests/test_commands.py",
+      "tests/test_chain.py"
+    ],
+    "exit_code": 0,
+    "expected": 0,
+    "ok": true,
+    "log_tail": "........................................................................ [ 60%]\n...............................................x                         [100%]\n119 passed, 1 xfailed in 0.29s"
+  },
+  "valid": true,
+  "summary_line": "click-008-group-default-command: fail-before rc=1 | pass-after rc=0 | regression rc=0 | VALID"
+}

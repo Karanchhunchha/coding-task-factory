@@ -1,0 +1,33 @@
+{
+  "baseline": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "mining": {
+    "public_symbol_count": 22,
+    "test_file_count": 5
+  },
+  "rows": [
+    {
+      "task": "itsdangerous-001-loads-with-age",
+      "valid": true,
+      "stage": "from-disk",
+      "structure_missing": [],
+      "fail_before_rc": 1,
+      "patch_apply_rc": 0,
+      "pass_after_rc": 0,
+      "regression_rc": 0,
+      "feature_passed": 5,
+      "regression_passed": 231
+    },
+    {
+      "task": "itsdangerous-002-per-call-serializer",
+      "valid": true,
+      "stage": "from-disk",
+      "structure_missing": [],
+      "fail_before_rc": 1,
+      "patch_apply_rc": 0,
+      "pass_after_rc": 0,
+      "regression_rc": 0,
+      "feature_passed": 6,
+      "regression_passed": 171
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..89bf37a 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -62,6 +62,7 @@ from .types import FloatRange as FloatRange
+ from .types import INT as INT
+ from .types import IntRange as IntRange
+ from .types import ParamType as ParamType
++from .types import SeparatedList as SeparatedList
+ from .types import Path as Path
+ from .types import STRING as STRING
+ from .types import Tuple as Tuple
+diff --git a/src/click/types.py b/src/click/types.py
+index 5d11e9f..a29db66 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -1226,6 +1226,35 @@ class TupleInfoDict(ParamTypeInfoDict):
+     types: cabc.Sequence[ParamTypeInfoDict]
+ 
+ 
++class SeparatedList(ParamType[list[str]]):
++    """Convert a delimited string into a list of strings.
++
++    :param separator: delimiter between items.
++    :param strip: strip whitespace around each item.
++    :param drop_empty: drop empty items after splitting/stripping.
++    """
++
++    name = "list"
++
++    def __init__(self, separator: str = ",", strip: bool = True, drop_empty: bool = True) -> None:
++        self.separator = separator
++        self.strip = strip
++        self.drop_empty = drop_empty
++
++    def to_info_dict(self) -> t.Dict[str, t.Any]:  # type: ignore[override]
++        return {"separator": self.separator, **super().to_info_dict()}
++
++    def convert(self, value: t.Any, param: Parameter | None, ctx: Context | None) -> list[str]:
++        if isinstance(value, (list, tuple)):
++            return [str(v) for v in value]
++        parts = str(value).split(self.separator)
++        if self.strip:
++            parts = [p.strip() for p in parts]
++        if self.drop_empty:
++            parts = [p for p in parts if p != ""]
++        return parts
++
++
+ class Tuple(CompositeParamType[tuple[t.Any, ...]]):
+     """The default behavior of Click is to apply a type on a value directly.
+     This works well in most cases, except for when `nargs` is set to a fixed

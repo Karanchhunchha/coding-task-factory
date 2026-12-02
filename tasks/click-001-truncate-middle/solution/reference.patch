@@ -1,0 +1,40 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..f82cdc5 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -69,6 +69,7 @@ from .types import UNPROCESSED as UNPROCESSED
+ from .types import UUID as UUID
+ from .utils import echo as echo
+ from .utils import format_filename as format_filename
++from .utils import truncate_middle as truncate_middle
+ from .utils import get_app_dir as get_app_dir
+ from .utils import open_file as open_file
+ 
+diff --git a/src/click/utils.py b/src/click/utils.py
+index 6021c96..7382b1c 100644
+--- a/src/click/utils.py
++++ b/src/click/utils.py
+@@ -423,6 +423,23 @@ def open_file(
+     return f
+ 
+ 
++def truncate_middle(text: str, max_length: int = 80, placeholder: str = "\u2026") -> str:
++    """Shorten ``text`` to at most ``max_length`` characters by replacing
++    its middle with ``placeholder``, keeping the start and end visible.
++    Useful for displaying long paths or labels in a fixed-width CLI.
++    """
++    if max_length < 0:
++        raise ValueError("max_length must be non-negative")
++    if len(text) <= max_length:
++        return text
++    if max_length <= len(placeholder):
++        return placeholder[:max_length]
++    keep = max_length - len(placeholder)
++    left = (keep + 1) // 2
++    right = keep // 2
++    return text[:left] + placeholder + (text[-right:] if right else "")
++
++
+ def format_filename(
+     filename: str | bytes | os.PathLike[str] | os.PathLike[bytes],
+     shorten: bool = False,

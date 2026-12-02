@@ -1,0 +1,74 @@
+[
+  {
+    "task": "click-001-truncate-middle",
+    "structure_missing": [],
+    "fail_before_rc": 2,
+    "patch_apply_rc": 0,
+    "pass_after_rc": 0,
+    "regression_rc": 0,
+    "valid": true
+  },
+  {
+    "task": "click-002-separated-list-type",
+    "structure_missing": [],
+    "fail_before_rc": 2,
+    "patch_apply_rc": 0,
+    "pass_after_rc": 0,
+    "regression_rc": 0,
+    "valid": true
+  },
+  {
+    "task": "click-003-result-lines",
+    "structure_missing": [],
+    "fail_before_rc": 1,
+    "patch_apply_rc": 0,
+    "pass_after_rc": 0,
+    "regression_rc": 0,
+    "valid": true
+  },
+  {
+    "task": "click-004-formatter-write-table",
+    "structure_missing": [],
+    "fail_before_rc": 1,
+    "patch_apply_rc": 0,
+    "pass_after_rc": 0,
+    "regression_rc": 0,
+    "valid": true
+  },
+  {
+    "task": "click-005-group-command-aliases",
+    "structure_missing": [],
+    "fail_before_rc": 1,
+    "patch_apply_rc": 0,
+    "pass_after_rc": 0,
+    "regression_rc": 0,
+    "valid": true
+  },
+  {
+    "task": "click-006-enum-type",
+    "structure_missing": [],
+    "fail_before_rc": 1,
+    "patch_apply_rc": 0,
+    "pass_after_rc": 0,
+    "regression_rc": 0,
+    "valid": true
+  },
+  {
+    "task": "click-007-termui-spinner",
+    "structure_missing": [],
+    "fail_before_rc": 1,
+    "patch_apply_rc": 0,
+    "pass_after_rc": 0,
+    "regression_rc": 0,
+    "valid": true
+  },
+  {
+    "task": "click-008-group-default-command",
+    "structure_missing": [],
+    "fail_before_rc": 1,
+    "patch_apply_rc": 0,
+    "pass_after_rc": 0,
+    "regression_rc": 0,
+    "valid": true
+  }
+]

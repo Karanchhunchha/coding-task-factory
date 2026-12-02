@@ -1,0 +1,39 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index c3efc74..cbb7a5a 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1761,6 +1761,7 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        aliases: cabc.Mapping[str, str] | None = None,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+@@ -1794,6 +1795,8 @@ class Group(Command):
+ 
+         self.subcommand_metavar = subcommand_metavar
+         self.chain = chain
++        #: Alias names mapped to canonical subcommand names.
++        self.aliases: dict[str, str] = dict(aliases) if aliases else {}
+         # The result callback that is stored. This can be set or
+         # overridden with the :func:`result_callback` decorator.
+         self._result_callback = result_callback
+@@ -1979,11 +1982,16 @@ class Group(Command):
+ 
+         return decorator
+ 
++    def resolve_alias(self, cmd_name: str) -> str:
++        """Return the canonical command name for ``cmd_name`` (aliases
++        resolved; non-alias names are returned unchanged)."""
++        return self.aliases.get(cmd_name, cmd_name)
++
+     def get_command(self, ctx: Context, cmd_name: str) -> Command | None:
+         """Given a context and a command name, this returns a :class:`Command`
+         object if it exists or returns ``None``.
+         """
+-        return self.commands.get(cmd_name)
++        return self.commands.get(self.resolve_alias(cmd_name))
+ 
+     def list_commands(self, ctx: Context) -> list[str]:
+         """Returns a list of subcommand names in the order they should appear."""

@@ -1,0 +1,28 @@
+{
+  "task_id": "click-002-separated-list-type",
+  "fail_before": {
+    "exit_code": 2,
+    "expected": "non-zero",
+    "ok": true,
+    "log_tail": "==================================== ERRORS ====================================\n________________ ERROR collecting tests/test_feature_factory.py ________________\nImportError while importing test module '/tmp/task-factory-_uc9kfji/validate/click-002-separated-list-type/tests/test_feature_factory.py'.\nHint: make sure your test modules/packages have valid Python names.\nTraceback:\n/usr/lib/python3.12/importlib/__init__.py:90: in import_module\n    return _bootstrap._gcd_import(name[level:], package, level)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\ntests/test_feature_factory.py:3: in <module>\n    from click.types import SeparatedList\nE   ImportError: cannot import name 'SeparatedList' from 'click.types' (/tmp/task-factory-_uc9kfji/validate/click-002-separated-list-type/src/click/types.py)\n=========================== short test summary info ============================\nERROR tests/test_feature_factory.py\n!!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!\n1 error in 0.11s"
+  },
+  "pass_after": {
+    "exit_code": 0,
+    "expected": 0,
+    "ok": true,
+    "log_tail": ".....                                                                    [100%]\n5 passed in 0.02s"
+  },
+  "regression": {
+    "files": [
+      "tests/test_types/test_ParamType.py",
+      "tests/test_types/test_convert_type.py",
+      "tests/test_options.py"
+    ],
+    "exit_code": 0,
+    "expected": 0,
+    "ok": true,
+    "log_tail": "........................................................................ [  9%]\n........................................................................ [ 19%]\n........................................................................ [ 29%]\n........................................................................ [ 38%]\n........................................................................ [ 48%]\n........................................................................ [ 58%]\n........................................................................ [ 67%]\n........................................................................ [ 77%]\n........................................................................ [ 87%]\n........................................................................ [ 96%]\n.......................                                                  [100%]\n743 passed in 1.18s"
+  },
+  "valid": true,
+  "summary_line": "click-002-separated-list-type: fail-before rc=2 | pass-after rc=0 | regression rc=0 | VALID"
+}

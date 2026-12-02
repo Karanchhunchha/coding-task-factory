@@ -1,0 +1,35 @@
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index b9f86b7..72f9516 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -303,6 +303,30 @@ class HelpFormatter:
+         finally:
+             self.dedent()
+ 
++    def write_table(
++        self,
++        rows: cabc.Iterable[tuple[str, ...]],
++        headers: tuple[str, ...] | None = None,
++    ) -> None:
++        """Write an aligned plain-text table into the buffer."""
++        table = [tuple(str(c) for c in row) for row in rows]
++        head = tuple(str(c) for c in headers) if headers is not None else None
++        if head is None and not table:
++            return
++        all_rows = ([head] if head is not None else []) + table
++        ncols = max(len(r) for r in all_rows)
++        widths = [max(len(r[i]) if i < len(r) else 0 for r in all_rows) for i in range(ncols)]
++
++        def _line(row: tuple[str, ...]) -> str:
++            cells = [(row[i] if i < len(row) else "").ljust(widths[i]) for i in range(ncols)]
++            return "  ".join(cells).rstrip() + "\n"
++
++        if head is not None:
++            self.write(_line(head))
++            self.write("  ".join("-" * w for w in widths).rstrip() + "\n")
++        for row in table:
++            self.write(_line(row))
++
+     def getvalue(self) -> str:
+         """Returns the buffer contents."""
+         return "".join(self.buffer)

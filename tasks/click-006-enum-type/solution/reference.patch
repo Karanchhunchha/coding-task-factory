@@ -1,0 +1,95 @@
+diff --git a/src/click/__init__.py b/src/click/__init__.py
+index a34ab02..73849d6 100644
+--- a/src/click/__init__.py
++++ b/src/click/__init__.py
+@@ -56,6 +56,7 @@ from .termui import unstyle as unstyle
+ from .types import BOOL as BOOL
+ from .types import Choice as Choice
+ from .types import DateTime as DateTime
++from .types import EnumType as EnumType
+ from .types import File as File
+ from .types import FLOAT as FLOAT
+ from .types import FloatRange as FloatRange
+diff --git a/src/click/types.py b/src/click/types.py
+index 5d11e9f..618c802 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -497,6 +497,78 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         return [CompletionItem(c) for c in matched]
+ 
+ 
++class EnumTypeInfoDict(ParamTypeInfoDict):
++    choices: list[str]
++    case_sensitive: bool
++
++
++class EnumType(ParamType[enum.Enum]):
++    """Parameter type that converts a member *name* of an
++    :class:`enum.Enum` class into the member itself.
++
++    :param enum_type: the Enum subclass whose members are accepted.
++    :param case_sensitive: if False (the default), member names are
++        matched case-insensitively.
++
++    .. versionadded:: 8.5
++    """
++
++    name = "enum"
++
++    def __init__(
++        self, enum_type: type[enum.Enum], case_sensitive: bool = False
++    ) -> None:
++        self.enum_type = enum_type
++        self.case_sensitive = case_sensitive
++
++    def _lookup(self) -> dict[str, enum.Enum]:
++        if self.case_sensitive:
++            return {member.name: member for member in self.enum_type}
++        return {member.name.casefold(): member for member in self.enum_type}
++
++    def to_info_dict(self) -> EnumTypeInfoDict:
++        return {
++            "choices": [member.name for member in self.enum_type],
++            "case_sensitive": self.case_sensitive,
++            **super().to_info_dict(),
++        }
++
++    def get_metavar(self, param: Parameter, ctx: Context) -> str | None:
++        choices = "|".join(member.name for member in self.enum_type)
++        return f"[{choices}]"
++
++    def convert(
++        self, value: t.Any, param: Parameter | None, ctx: Context | None
++    ) -> enum.Enum:
++        if isinstance(value, self.enum_type):
++            return value
++
++        key = str(value) if self.case_sensitive else str(value).casefold()
++
++        try:
++            return self._lookup()[key]
++        except KeyError:
++            choices = ", ".join(member.name for member in self.enum_type)
++            self.fail(
++                _("{value!r} is not one of {choices}.").format(
++                    value=value, choices=choices
++                ),
++                param,
++                ctx,
++            )
++
++    def shell_complete(
++        self, ctx: Context, param: Parameter, incomplete: str
++    ) -> list[CompletionItem]:
++        from .shell_completion import CompletionItem
++
++        return [
++            CompletionItem(member.name)
++            for member in self.enum_type
++            if member.name.startswith(incomplete)
++        ]
++
++
+ class DateTimeInfoDict(ParamTypeInfoDict):
+     formats: cabc.Sequence[str]
+ 

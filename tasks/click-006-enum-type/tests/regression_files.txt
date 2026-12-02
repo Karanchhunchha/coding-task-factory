@@ -1,0 +1,3 @@
+tests/test_types/test_Choice.py
+tests/test_types/test_convert_type.py
+tests/test_info_dict.py

@@ -1,0 +1,131 @@
+
+======================================================================
+P1 — CLI selection semantics (_selected via task_factory.cli)
+======================================================================
+{
+  "None": [
+    "click-001-truncate-middle",
+    "click-002-separated-list-type",
+    "click-003-result-lines",
+    "click-004-formatter-write-table",
+    "click-005-group-command-aliases"
+  ],
+  "0": [
+    "click-001-truncate-middle",
+    "click-002-separated-list-type",
+    "click-003-result-lines",
+    "click-004-formatter-write-table",
+    "click-005-group-command-aliases"
+  ],
+  "-1": [
+    "click-001-truncate-middle",
+    "click-002-separated-list-type",
+    "click-003-result-lines",
+    "click-004-formatter-write-table"
+  ],
+  "-3": [
+    "click-001-truncate-middle",
+    "click-002-separated-list-type"
+  ],
+  "3": [
+    "click-001-truncate-middle",
+    "click-002-separated-list-type",
+    "click-003-result-lines"
+  ],
+  "99": [
+    "click-001-truncate-middle",
+    "click-002-separated-list-type",
+    "click-003-result-lines",
+    "click-004-formatter-write-table",
+    "click-005-group-command-aliases"
+  ],
+  "unknown_task": "KeyError: 'no-such-task'"
+}
+
+
+======================================================================
+P2a — CLI mine with nonexistent repo path
+======================================================================
+exit=0
+stdout tail: "repo": "/nonexistent/repo-xyz",
+  "baseline_commit": null,
+  "recent_commits": [],
+  "git_error": "Command '['git', '-C', '/nonexistent/repo-xyz', 'rev-parse', 'HEAD']' returned non-zero exit status 128.",
+  "api_surface": {},
+  "public_symbol_count": 0,
+  "test_files": [],
+  "test_file_count": 0
+}
+stderr tail: 
+
+======================================================================
+P2b — CLI mine with an existing but non-git directory (/tmp)
+======================================================================
+exit=0
+stdout tail: {
+  "repo": "/tmp",
+  "baseline_commit": null,
+  "recent_commits": [],
+  "git_error": "Command '['git', '-C', '/tmp', 'rev-parse', 'HEAD']' returned non-zero exit status 128.",
+  "api_surface": {},
+  "public_symbol_count": 0,
+  "test_files": [],
+  "test_file_count": 0
+}
+stderr tail: 
+
+======================================================================
+P2c — CLI validate --count 0 (does it validate 0 tasks or all?)
+======================================================================
+exit=0
+stdout: click-001-truncate-middle: fail-before rc=2 | pass-after rc=0 | regression rc=0 | VALID
+
+1/1 tasks VALID
+stderr tail: 
+
+======================================================================
+P3 — corrupted reference.patch vs validate_all.py (isolated /tmp copy)
+======================================================================
+validate_all exit=1 (expected non-zero if corruption is caught)
+TASK                                   FAIL-BEFORE PATCH PASS-AFTER REGRESSION  VERDICT
+click-001-truncate-middle                        2   128         99         99  INVALID
+
+0/1 packages VALID (independent harness)
+stderr tail: 
+
+======================================================================
+P3b — truncated/empty reference.patch vs validate_all.py (isolated /tmp copy)
+======================================================================
+validate_all exit=1 (empty patch: git apply succeeds, so pass-after must FAIL for the harness to catch it)
+TASK                                   FAIL-BEFORE PATCH PASS-AFTER REGRESSION  VERDICT
+click-001-truncate-middle                        2   128         99         99  INVALID
+
+0/1 packages VALID (independent harness)
+stderr tail: 
+
+======================================================================
+P4 — distinctness of the 5 generated tasks
+======================================================================
+instruction.md: identical-hash collision=False, max pairwise similarity=0.220
+tests/test_feature.py: identical-hash collision=False, max pairwise similarity=0.180
+solution/reference.patch: identical-hash collision=False, max pairwise similarity=0.206
+tasks: 5 unique ids: 5
+total edits: 9
+anchor collisions across tasks: []
+
+
+======================================================================
+P5 — determinism: generate click-001 twice, compare artifacts
+======================================================================
+run1: exit=0  last line: 1/1 tasks VALID
+run2: exit=0  last line: 1/1 tasks VALID
+instruction.md: identical=True
+task.toml: identical=True
+solution/reference.patch: identical=True
+tests/test_feature.py: identical=True
+tests/test.sh: identical=True
+fresh-vs-shipped instruction.md: identical=True
+fresh-vs-shipped solution/reference.patch: identical=True
+fresh-vs-shipped tests/test_feature.py: identical=True
+
+PROBES DONE

@@ -1,0 +1,56 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index c3efc74..42c3038 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1761,6 +1761,7 @@ class Group(Command):
+         subcommand_metavar: str | None = None,
+         chain: bool = False,
+         result_callback: t.Callable[..., t.Any] | None = None,
++        default_command: str | None = None,
+         **kwargs: t.Any,
+     ) -> None:
+         super().__init__(name, **kwargs)
+@@ -1794,6 +1795,9 @@ class Group(Command):
+ 
+         self.subcommand_metavar = subcommand_metavar
+         self.chain = chain
++        #: Name of the subcommand invoked when no argument is given,
++        #: or when the first argument is not a known subcommand.
++        self.default_command = default_command
+         # The result callback that is stored. This can be set or
+         # overridden with the :func:`result_callback` decorator.
+         self._result_callback = result_callback
+@@ -2027,6 +2031,15 @@ class Group(Command):
+                     formatter.write_dl(rows)
+ 
+     def parse_args(self, ctx: Context, args: list[str]) -> list[str]:
++        if (
++            not args
++            and self.default_command is not None
++            and not ctx.resilient_parsing
++        ):
++            # No arguments at all: act as if the default command had
++            # been named, so it is resolved and invoked below.
++            args = [self.default_command]
++
+         if not args and self.no_args_is_help and not ctx.resilient_parsing:
+             raise NoArgsIsHelpError(ctx)
+ 
+@@ -2128,6 +2141,17 @@ class Group(Command):
+         # an option we want to kick off parsing again for arguments to
+         # resolve things like --help which now should go to the main
+         # place.
++        if (
++            cmd is None
++            and self.default_command is not None
++            and not ctx.resilient_parsing
++            and not _split_opt(cmd_name)[0]
++        ):
++            default_cmd = self.get_command(ctx, self.default_command)
++
++            if default_cmd is not None:
++                return self.default_command, default_cmd, args
++
+         if cmd is None and not ctx.resilient_parsing:
+             if _split_opt(cmd_name)[0]:
+                 self.parse_args(ctx, args)

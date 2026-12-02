@@ -1,0 +1,26 @@
+{
+  "task_id": "click-003-result-lines",
+  "fail_before": {
+    "exit_code": 1,
+    "expected": "non-zero",
+    "ok": true,
+    "log_tail": "est_stderr_and_output_lines _________________________\n\n    def test_stderr_and_output_lines():\n        r = _run()\n>       assert r.stderr_lines == [\"oops\"]\n               ^^^^^^^^^^^^^^\nE       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?\n\ntests/test_feature_factory.py:20: AttributeError\n______________________________ test_empty_output _______________________________\n\n    def test_empty_output():\n        @click.command()\n        def cli():\n            pass\n        r = CliRunner().invoke(cli, [])\n>       assert r.stdout_lines == [] and r.stderr_lines == [] and r.output_lines == []\n               ^^^^^^^^^^^^^^\nE       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?\n\ntests/test_feature_factory.py:28: AttributeError\n________________________________ test_read_only ________________________________\n\n    def test_read_only():\n        r = _run()\n>       with pytest.raises(AttributeError):\nE       Failed: DID NOT RAISE AttributeError\n\ntests/test_feature_factory.py:32: Failed\n=========================== short test summary info ============================\nFAILED tests/test_feature_factory.py::test_stdout_lines - AttributeError: 'Re...\nFAILED tests/test_feature_factory.py::test_stderr_and_output_lines - Attribut...\nFAILED tests/test_feature_factory.py::test_empty_output - AttributeError: 'Re...\nFAILED tests/test_feature_factory.py::test_read_only - Failed: DID NOT RAISE ...\n4 failed in 0.04s"
+  },
+  "pass_after": {
+    "exit_code": 0,
+    "expected": 0,
+    "ok": true,
+    "log_tail": "....                                                                     [100%]\n4 passed in 0.02s"
+  },
+  "regression": {
+    "files": [
+      "tests/test_testing.py"
+    ],
+    "exit_code": 0,
+    "expected": 0,
+    "ok": true,
+    "log_tail": "......................................................s...........       [100%]\n65 passed, 1 skipped in 0.19s"
+  },
+  "valid": true,
+  "summary_line": "click-003-result-lines: fail-before rc=1 | pass-after rc=0 | regression rc=0 | VALID"
+}

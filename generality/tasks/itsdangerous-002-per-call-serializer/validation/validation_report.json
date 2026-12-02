@@ -1,0 +1,27 @@
+{
+  "task_id": "itsdangerous-002-per-call-serializer",
+  "fail_before": {
+    "exit_code": 1,
+    "expected": "non-zero",
+    "ok": true,
+    "log_tail": "expected keyword argument 'serializer'\n\ntests/test_feature_factory.py:54: TypeError\n___________________ test_urlsafe_serializer_honours_override ___________________\n\n    def test_urlsafe_serializer_honours_override():\n        s = URLSafeSerializer(\"secret\")\n>       token = s.dumps({\"k\": \"v\"}, serializer=ReverseCodec())\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       TypeError: Serializer.dumps() got an unexpected keyword argument 'serializer'\n\ntests/test_feature_factory.py:61: TypeError\n________________ test_dump_load_file_variants_forward_override _________________\n\n    def test_dump_load_file_variants_forward_override():\n        s = Serializer(\"secret\")\n        buf = io.BytesIO()\n>       s.dump({\"x\": 9}, buf, serializer=ReverseCodec())\nE       TypeError: Serializer.dump() got an unexpected keyword argument 'serializer'\n\ntests/test_feature_factory.py:72: TypeError\n=========================== short test summary info ============================\nFAILED tests/test_feature_factory.py::test_dumps_loads_with_override_codec - ...\nFAILED tests/test_feature_factory.py::test_override_token_not_readable_by_default_codec\nFAILED tests/test_feature_factory.py::test_instance_serializer_unchanged_after_override\nFAILED tests/test_feature_factory.py::test_text_override_codec_returns_str_token\nFAILED tests/test_feature_factory.py::test_urlsafe_serializer_honours_override\nFAILED tests/test_feature_factory.py::test_dump_load_file_variants_forward_override\n6 failed in 0.06s"
+  },
+  "pass_after": {
+    "exit_code": 0,
+    "expected": 0,
+    "ok": true,
+    "log_tail": "......                                                                   [100%]\n6 passed in 0.02s"
+  },
+  "regression": {
+    "files": [
+      "tests/test_itsdangerous/test_serializer.py",
+      "tests/test_itsdangerous/test_url_safe.py"
+    ],
+    "exit_code": 0,
+    "expected": 0,
+    "ok": true,
+    "log_tail": "........................................................................ [ 42%]\n........................................................................ [ 84%]\n...........................                                              [100%]\n171 passed in 0.61s"
+  },
+  "valid": true,
+  "summary_line": "itsdangerous-002-per-call-serializer: fail-before rc=1 | pass-after rc=0 | regression rc=0 | VALID"
+}

@@ -1,0 +1,4 @@
+base_repo=https://github.com/pallets/itsdangerous
+baseline_commit=672971d66a2ef9f85151e53283113f33d642dabd
+baseline_subject=Merge branch 'stable'
+purpose=generality proof only — second-repo run of the Coding Task Factory (mine -> define -> validate -> emit -> from-disk re-validate). The hackathon submission packages for the supplied repo (pallets/click) live in ../tasks/.

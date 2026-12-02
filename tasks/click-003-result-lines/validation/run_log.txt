@@ -1,0 +1,44 @@
+FAIL-BEFORE
+est_stderr_and_output_lines _________________________
+
+    def test_stderr_and_output_lines():
+        r = _run()
+>       assert r.stderr_lines == ["oops"]
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stderr_lines'. Did you mean: 'stderr_bytes'?
+
+tests/test_feature_factory.py:20: AttributeError
+______________________________ test_empty_output _______________________________
+
+    def test_empty_output():
+        @click.command()
+        def cli():
+            pass
+        r = CliRunner().invoke(cli, [])
+>       assert r.stdout_lines == [] and r.stderr_lines == [] and r.output_lines == []
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'Result' object has no attribute 'stdout_lines'. Did you mean: 'stdout_bytes'?
+
+tests/test_feature_factory.py:28: AttributeError
+________________________________ test_read_only ________________________________
+
+    def test_read_only():
+        r = _run()
+>       with pytest.raises(AttributeError):
+E       Failed: DID NOT RAISE AttributeError
+
+tests/test_feature_factory.py:32: Failed
+=========================== short test summary info ============================
+FAILED tests/test_feature_factory.py::test_stdout_lines - AttributeError: 'Re...
+FAILED tests/test_feature_factory.py::test_stderr_and_output_lines - Attribut...
+FAILED tests/test_feature_factory.py::test_empty_output - AttributeError: 'Re...
+FAILED tests/test_feature_factory.py::test_read_only - Failed: DID NOT RAISE ...
+4 failed in 0.04s
+
+PASS-AFTER
+....                                                                     [100%]
+4 passed in 0.02s
+
+REGRESSION
+......................................................s...........       [100%]
+65 passed, 1 skipped in 0.19s

@@ -1,0 +1,27 @@
+{
+  "task_id": "itsdangerous-001-loads-with-age",
+  "fail_before": {
+    "exit_code": 1,
+    "expected": "non-zero",
+    "ok": true,
+    "log_tail": "s no attribute 'loads_with_age'\n\ntests/test_feature_factory.py:29: AttributeError\n____________________ test_age_agrees_with_return_timestamp _____________________\n\n    def test_age_agrees_with_return_timestamp():\n        s = TimedSerializer(\"secret\")\n        token = s.dumps(\"x\")\n        payload, ts = s.loads(token, return_timestamp=True)\n>       payload2, age = s.loads_with_age(token)\n                        ^^^^^^^^^^^^^^^^\nE       AttributeError: 'TimedSerializer' object has no attribute 'loads_with_age'\n\ntests/test_feature_factory.py:36: AttributeError\n__________________ test_urlsafe_timed_inherits_loads_with_age __________________\n\n    def test_urlsafe_timed_inherits_loads_with_age():\n        s = URLSafeTimedSerializer(\"secret\")\n        token = s.dumps([1, 2])\n>       payload, age = s.loads_with_age(token)\n                       ^^^^^^^^^^^^^^^^\nE       AttributeError: 'URLSafeTimedSerializer' object has no attribute 'loads_with_age'\n\ntests/test_feature_factory.py:44: AttributeError\n=========================== short test summary info ============================\nFAILED tests/test_feature_factory.py::test_loads_with_age_roundtrip - Attribu...\nFAILED tests/test_feature_factory.py::test_loads_with_age_respects_max_age - ...\nFAILED tests/test_feature_factory.py::test_loads_with_age_bad_signature - Att...\nFAILED tests/test_feature_factory.py::test_age_agrees_with_return_timestamp\nFAILED tests/test_feature_factory.py::test_urlsafe_timed_inherits_loads_with_age\n5 failed in 0.06s"
+  },
+  "pass_after": {
+    "exit_code": 0,
+    "expected": 0,
+    "ok": true,
+    "log_tail": ".....                                                                    [100%]\n5 passed in 0.02s"
+  },
+  "regression": {
+    "files": [
+      "tests/test_itsdangerous/test_timed.py",
+      "tests/test_itsdangerous/test_url_safe.py"
+    ],
+    "exit_code": 0,
+    "expected": 0,
+    "ok": true,
+    "log_tail": "........................................................................ [ 31%]\n........................................................................ [ 62%]\n........................................................................ [ 93%]\n...............                                                          [100%]\n231 passed in 0.93s"
+  },
+  "valid": true,
+  "summary_line": "itsdangerous-001-loads-with-age: fail-before rc=1 | pass-after rc=0 | regression rc=0 | VALID"
+}

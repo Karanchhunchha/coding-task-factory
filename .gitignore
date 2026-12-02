@@ -1,0 +1,6 @@
+base-click/
+generality/base-itsdangerous/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/

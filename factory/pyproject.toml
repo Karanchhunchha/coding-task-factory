@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "task-factory"
+version = "1.0.0"
+description = "Coding Task Factory: generates validated Harbor task packages from a repository"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+factory = "task_factory.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

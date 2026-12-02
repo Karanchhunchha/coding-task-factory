@@ -1,0 +1,2 @@
+tests/test_itsdangerous/test_timed.py
+tests/test_itsdangerous/test_url_safe.py

@@ -1,0 +1,43 @@
+FAIL-BEFORE
+s no attribute 'loads_with_age'
+
+tests/test_feature_factory.py:29: AttributeError
+____________________ test_age_agrees_with_return_timestamp _____________________
+
+    def test_age_agrees_with_return_timestamp():
+        s = TimedSerializer("secret")
+        token = s.dumps("x")
+        payload, ts = s.loads(token, return_timestamp=True)
+>       payload2, age = s.loads_with_age(token)
+                        ^^^^^^^^^^^^^^^^
+E       AttributeError: 'TimedSerializer' object has no attribute 'loads_with_age'
+
+tests/test_feature_factory.py:36: AttributeError
+__________________ test_urlsafe_timed_inherits_loads_with_age __________________
+
+    def test_urlsafe_timed_inherits_loads_with_age():
+        s = URLSafeTimedSerializer("secret")
+        token = s.dumps([1, 2])
+>       payload, age = s.loads_with_age(token)
+                       ^^^^^^^^^^^^^^^^
+E       AttributeError: 'URLSafeTimedSerializer' object has no attribute 'loads_with_age'
+
+tests/test_feature_factory.py:44: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_factory.py::test_loads_with_age_roundtrip - Attribu...
+FAILED tests/test_feature_factory.py::test_loads_with_age_respects_max_age - ...
+FAILED tests/test_feature_factory.py::test_loads_with_age_bad_signature - Att...
+FAILED tests/test_feature_factory.py::test_age_agrees_with_return_timestamp
+FAILED tests/test_feature_factory.py::test_urlsafe_timed_inherits_loads_with_age
+5 failed in 0.06s
+
+PASS-AFTER
+.....                                                                    [100%]
+5 passed in 0.02s
+
+REGRESSION
+........................................................................ [ 31%]
+........................................................................ [ 62%]
+........................................................................ [ 93%]
+...............                                                          [100%]
+231 passed in 0.93s

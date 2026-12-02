@@ -1,0 +1,42 @@
+FAIL-BEFORE
+rator __________________________
+
+    def test_headers_and_separator():
+        f = HelpFormatter()
+>       f.write_table([("a", "1"), ("bb", "22")], headers=("H1", "H2"))
+        ^^^^^^^^^^^^^
+E       AttributeError: 'HelpFormatter' object has no attribute 'write_table'. Did you mean: 'write_text'?
+
+tests/test_feature_factory.py:10: AttributeError
+___________________________ test_no_trailing_spaces ____________________________
+
+    def test_no_trailing_spaces():
+        f = HelpFormatter()
+>       f.write_table([("a", "1"), ("long", "2")])
+        ^^^^^^^^^^^^^
+E       AttributeError: 'HelpFormatter' object has no attribute 'write_table'. Did you mean: 'write_text'?
+
+tests/test_feature_factory.py:15: AttributeError
+__________________________ test_empty_writes_nothing ___________________________
+
+    def test_empty_writes_nothing():
+        f = HelpFormatter()
+>       f.write_table([])
+        ^^^^^^^^^^^^^
+E       AttributeError: 'HelpFormatter' object has no attribute 'write_table'. Did you mean: 'write_text'?
+
+tests/test_feature_factory.py:21: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_feature_factory.py::test_aligns_columns - AttributeError: '...
+FAILED tests/test_feature_factory.py::test_headers_and_separator - AttributeE...
+FAILED tests/test_feature_factory.py::test_no_trailing_spaces - AttributeErro...
+FAILED tests/test_feature_factory.py::test_empty_writes_nothing - AttributeEr...
+4 failed in 0.04s
+
+PASS-AFTER
+....                                                                     [100%]
+4 passed in 0.01s
+
+REGRESSION
+...............................................                          [100%]
+47 passed in 0.10s

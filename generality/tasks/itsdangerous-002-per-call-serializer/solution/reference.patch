@@ -1,0 +1,101 @@
+diff --git a/src/itsdangerous/serializer.py b/src/itsdangerous/serializer.py
+index 5ed949c..019ace2 100644
+--- a/src/itsdangerous/serializer.py
++++ b/src/itsdangerous/serializer.py
+@@ -306,11 +306,38 @@ class Serializer(t.Generic[_TSerialized]):
+             for secret_key in self.secret_keys:
+                 yield fallback(secret_key, salt=salt, **kwargs)
+ 
+-    def dumps(self, obj: t.Any, salt: str | bytes | None = None) -> _TSerialized:
++    def _clone_with_serializer(
++        self, serializer: _PDataSerializer[t.Any]
++    ) -> Serializer[t.Any]:
++        """Return a shallow copy of this serializer that uses the
++        given payload serializer instead of the instance's one. Used
++        for per-call serializer overrides so subclass payload
++        handling (such as the URL-safe transport) still applies.
++        """
++        import copy
++
++        clone = copy.copy(self)
++        clone.serializer = serializer
++        clone.is_text_serializer = is_text_serializer(serializer)
++        return clone
++
++    def dumps(
++        self,
++        obj: t.Any,
++        salt: str | bytes | None = None,
++        serializer: _PDataSerializer[t.Any] | None = None,
++    ) -> _TSerialized:
+         """Returns a signed string serialized with the internal
+         serializer. The return value can be either a byte or unicode
+         string depending on the format of the internal serializer.
++
++        If ``serializer`` is given, it is used as the payload
++        serializer for this call only, instead of the serializer
++        configured on the instance.
+         """
++        if serializer is not None:
++            return self._clone_with_serializer(serializer).dumps(obj, salt)
++
+         payload = want_bytes(self.dump_payload(obj))
+         rv = self.make_signer(salt).sign(payload)
+ 
+@@ -319,18 +346,35 @@ class Serializer(t.Generic[_TSerialized]):
+ 
+         return rv  # type: ignore[return-value]
+ 
+-    def dump(self, obj: t.Any, f: t.IO[t.Any], salt: str | bytes | None = None) -> None:
++    def dump(
++        self,
++        obj: t.Any,
++        f: t.IO[t.Any],
++        salt: str | bytes | None = None,
++        serializer: _PDataSerializer[t.Any] | None = None,
++    ) -> None:
+         """Like :meth:`dumps` but dumps into a file. The file handle has
+         to be compatible with what the internal serializer expects.
+         """
+-        f.write(self.dumps(obj, salt))
++        f.write(self.dumps(obj, salt, serializer=serializer))
+ 
+     def loads(
+-        self, s: str | bytes, salt: str | bytes | None = None, **kwargs: t.Any
++        self,
++        s: str | bytes,
++        salt: str | bytes | None = None,
++        serializer: _PDataSerializer[t.Any] | None = None,
++        **kwargs: t.Any,
+     ) -> t.Any:
+         """Reverse of :meth:`dumps`. Raises :exc:`.BadSignature` if the
+         signature validation fails.
++
++        If ``serializer`` is given, it is used as the payload
++        serializer for this call only, instead of the serializer
++        configured on the instance.
+         """
++        if serializer is not None:
++            return self._clone_with_serializer(serializer).loads(s, salt)
++
+         s = want_bytes(s)
+         last_exception = None
+ 
+@@ -342,8 +386,16 @@ class Serializer(t.Generic[_TSerialized]):
+ 
+         raise t.cast(BadSignature, last_exception)
+ 
+-    def load(self, f: t.IO[t.Any], salt: str | bytes | None = None) -> t.Any:
++    def load(
++        self,
++        f: t.IO[t.Any],
++        salt: str | bytes | None = None,
++        serializer: _PDataSerializer[t.Any] | None = None,
++    ) -> t.Any:
+         """Like :meth:`loads` but loads from a file."""
++        if serializer is not None:
++            return self.loads(f.read(), salt, serializer=serializer)
++
+         return self.loads(f.read(), salt)
+ 
+     def loads_unsafe(

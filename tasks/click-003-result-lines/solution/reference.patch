@@ -1,0 +1,26 @@
+diff --git a/src/click/testing.py b/src/click/testing.py
+index ac9a93d..4bddd4c 100644
+--- a/src/click/testing.py
++++ b/src/click/testing.py
+@@ -333,6 +333,21 @@ class Result:
+             "\r\n", "\n"
+         )
+ 
++    @property
++    def stdout_lines(self) -> list[str]:
++        """Standard output split into lines (splitlines semantics)."""
++        return self.stdout.splitlines()
++
++    @property
++    def stderr_lines(self) -> list[str]:
++        """Standard error split into lines (splitlines semantics)."""
++        return self.stderr.splitlines()
++
++    @property
++    def output_lines(self) -> list[str]:
++        """Combined output split into lines (splitlines semantics)."""
++        return self.output.splitlines()
++
+     def __repr__(self) -> str:
+         exc_str = repr(self.exception) if self.exception else "okay"
+         return f"<{type(self).__name__} {exc_str}>"

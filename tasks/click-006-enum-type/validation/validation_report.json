@@ -1,0 +1,28 @@
+{
+  "task_id": "click-006-enum-type",
+  "fail_before": {
+    "exit_code": 1,
+    "expected": "non-zero",
+    "ok": true,
+    "log_tail": "___________________ test_info_dict_and_metavar __________________________\n\n    def test_info_dict_and_metavar():\n>       t = _type()\n            ^^^^^^^\n\ntests/test_feature_factory.py:44: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nkwargs = {}\n\n    def _type(**kwargs):\n>       from click.types import EnumType\nE       ImportError: cannot import name 'EnumType' from 'click.types' (/tmp/task-factory-mxm0zawv/validate/click-006-enum-type/src/click/types.py)\n\ntests/test_feature_factory.py:15: ImportError\n_________________ test_option_end_to_end_and_top_level_export __________________\n\n    def test_option_end_to_end_and_top_level_export():\n>       from click.types import EnumType\nE       ImportError: cannot import name 'EnumType' from 'click.types' (/tmp/task-factory-mxm0zawv/validate/click-006-enum-type/src/click/types.py)\n\ntests/test_feature_factory.py:53: ImportError\n=========================== short test summary info ============================\nFAILED tests/test_feature_factory.py::test_convert_by_name_case_insensitive_default\nFAILED tests/test_feature_factory.py::test_convert_member_passthrough - Impor...\nFAILED tests/test_feature_factory.py::test_case_sensitive_rejects_wrong_case\nFAILED tests/test_feature_factory.py::test_invalid_name_fails - ImportError: ...\nFAILED tests/test_feature_factory.py::test_info_dict_and_metavar - ImportErro...\nFAILED tests/test_feature_factory.py::test_option_end_to_end_and_top_level_export\n6 failed in 0.06s"
+  },
+  "pass_after": {
+    "exit_code": 0,
+    "expected": 0,
+    "ok": true,
+    "log_tail": "......                                                                   [100%]\n6 passed in 0.02s"
+  },
+  "regression": {
+    "files": [
+      "tests/test_types/test_Choice.py",
+      "tests/test_types/test_convert_type.py",
+      "tests/test_info_dict.py"
+    ],
+    "exit_code": 0,
+    "expected": 0,
+    "ok": true,
+    "log_tail": ".....................................................................    [100%]\n69 passed in 0.09s"
+  },
+  "valid": true,
+  "summary_line": "click-006-enum-type: fail-before rc=1 | pass-after rc=0 | regression rc=0 | VALID"
+}

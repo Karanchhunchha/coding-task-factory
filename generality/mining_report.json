@@ -1,0 +1,61 @@
+{
+  "repo": "/home/hatch/workspace/hack2skill-innodata/generality/base-itsdangerous",
+  "baseline_commit": "672971d66a2ef9f85151e53283113f33d642dabd",
+  "recent_commits": [
+    "672971d Merge branch 'stable'",
+    "b041087 remove slsa provenance (#408)",
+    "584138c remove slsa provenance",
+    "8953020 Merge branch 'stable'",
+    "f593a05 svg logo",
+    "73ad98e Merge branch 'stable'",
+    "0b92f16 svg logo (#407)",
+    "38774c9 svg logo",
+    "31f46a3 remove previously deprecated code (#406)",
+    "4bb03cd remove previously deprecated code"
+  ],
+  "api_surface": {
+    "src/itsdangerous/encoding.py": [
+      "want_bytes",
+      "base64_encode",
+      "base64_decode",
+      "int_to_bytes",
+      "bytes_to_int"
+    ],
+    "src/itsdangerous/exc.py": [
+      "BadData",
+      "BadSignature",
+      "BadTimeSignature",
+      "SignatureExpired",
+      "BadHeader",
+      "BadPayload"
+    ],
+    "src/itsdangerous/serializer.py": [
+      "is_text_serializer",
+      "Serializer"
+    ],
+    "src/itsdangerous/signer.py": [
+      "SigningAlgorithm",
+      "NoneAlgorithm",
+      "HMACAlgorithm",
+      "Signer"
+    ],
+    "src/itsdangerous/timed.py": [
+      "TimestampSigner",
+      "TimedSerializer"
+    ],
+    "src/itsdangerous/url_safe.py": [
+      "URLSafeSerializerMixin",
+      "URLSafeSerializer",
+      "URLSafeTimedSerializer"
+    ]
+  },
+  "public_symbol_count": 22,
+  "test_files": [
+    "tests/test_itsdangerous/test_encoding.py",
+    "tests/test_itsdangerous/test_serializer.py",
+    "tests/test_itsdangerous/test_signer.py",
+    "tests/test_itsdangerous/test_timed.py",
+    "tests/test_itsdangerous/test_url_safe.py"
+  ],
+  "test_file_count": 5
+}
