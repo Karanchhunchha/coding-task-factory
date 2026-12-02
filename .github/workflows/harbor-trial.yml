@@ -1,0 +1,47 @@
+name: Harbor Trial
+
+# Runs real Harbor v0.25.x oracle trials for two Coding Task Factory
+# packages on a GitHub Actions runner (which has Docker), closing the
+# one verification gap the local build VM could not: a container trial.
+#
+# Each trial builds the package's own environment/Dockerfile (with the
+# pinned click baseline assembled into environment/click-src/), runs the
+# task's reference solution via Harbor's oracle agent, and checks that
+# the verifier writes reward = 1. Full logs are uploaded as the
+# "harbor-trial-logs" artifact.
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/workflows/harbor-trial.yml"
+      - "scripts/run_harbor_trial.sh"
+
+permissions:
+  contents: read
+
+jobs:
+  harbor-trial:
+    name: Harbor oracle trials (click-001, click-008)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Show Docker version
+        run: docker --version
+
+      - name: Trial — click-001-truncate-middle (easy)
+        run: bash scripts/run_harbor_trial.sh tasks/click-001-truncate-middle
+
+      - name: Trial — click-008-group-default-command (hard)
+        run: bash scripts/run_harbor_trial.sh tasks/click-008-group-default-command
+
+      - name: Upload Harbor trial logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: harbor-trial-logs
+          path: harbor_trial/
+          if-no-files-found: warn
